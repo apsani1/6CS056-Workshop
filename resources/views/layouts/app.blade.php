@@ -20,10 +20,7 @@
     </style>
 </head>
 <body>
-    <nav>
-        <a href="{{ route('students.index') }}">Students</a>
-        <a href="{{ route('courses.index') }}">Courses</a>
-    </nav>
+    @include('components.navbar')
 
     @if(session('success'))
         <p class="success">{{ session('success') }}</p>
