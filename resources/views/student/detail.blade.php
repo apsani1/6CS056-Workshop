@@ -1,21 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Detail</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 2rem; }
-        dt { font-weight: bold; margin-top: 0.75rem; }
-        nav a { margin-right: 1rem; }
-    </style>
-</head>
-<body>
-    <nav>
-        <a href="/students">Students</a>
-        <a href="/courses">Courses</a>
-    </nav>
+@extends('layouts.app')
 
+@section('title', 'Student Detail')
+
+@section('content')
     <h1>Student Detail</h1>
 
     <dl>
@@ -35,12 +22,14 @@
         <dd>{{ $student->address ?? '—' }}</dd>
 
         <dt>Date of Birth</dt>
-        <dd>{{ $student->date_of_birth ?? '—' }}</dd>
+        <dd>{{ $student->date_of_birth?->format('Y-m-d') ?? '—' }}</dd>
+
+        <dt>Age</dt>
+        <dd>{{ $student->age ?? '—' }}</dd>
     </dl>
 
     <p>
-        <a href="/students/{{ $student->id }}/edit">Edit</a>
-        <a href="/students">Back to list</a>
+        <a href="{{ route('students.edit', $student) }}">Edit</a>
+        <a href="{{ route('students.index') }}">Back to list</a>
     </p>
-</body>
-</html>
+@endsection

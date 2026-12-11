@@ -1,37 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Course</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 2rem; }
-        label { display: block; margin-top: 0.75rem; }
-        input, textarea, select { width: 320px; padding: 0.35rem; }
-        .error { color: red; }
-        button { margin-top: 1rem; }
-        nav a { margin-right: 1rem; }
-    </style>
-</head>
-<body>
-    <nav>
-        <a href="/students">Students</a>
-        <a href="/courses">Courses</a>
-    </nav>
+@extends('layouts.app')
 
+@section('title', 'Edit Course')
+
+@section('content')
     <h1>Edit Course</h1>
 
-    @if($errors->any())
-        <div class="error">
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    @include('partials.validation-errors')
 
-    <form action="/courses/{{ $course->id }}" method="POST">
+    <form action="{{ route('courses.update', $course) }}" method="POST">
         @csrf
         @method('PUT')
 
@@ -61,8 +37,7 @@
 
         <div>
             <button type="submit">Update Course</button>
-            <a href="/courses">Cancel</a>
+            <a href="{{ route('courses.index') }}">Cancel</a>
         </div>
     </form>
-</body>
-</html>
+@endsection
